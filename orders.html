@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recent Orders - Wayne & Co.</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="min-h-screen bg-stone-100 text-stone-800 antialiased">
+  <header class="border-b border-stone-200 bg-white/95 backdrop-blur-md sticky top-0 z-30">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-full bg-stone-900 flex items-center justify-center text-white font-serif text-lg font-bold">W</div>
+        <div>
+          <p class="text-[9px] uppercase tracking-[0.35em] text-stone-400">Wayne & Co.</p>
+          <h1 class="font-serif text-base uppercase tracking-wide text-stone-900">Recent Orders</h1>
+        </div>
+      </a>
+      <a href="index.html" class="rounded-full border border-stone-300 bg-white px-4 py-2 text-[10px] uppercase tracking-[0.35em] text-stone-700 hover:bg-stone-50">Back to Store</a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <section class="rounded-3xl border border-stone-200 bg-white p-6 shadow-xl">
+      <div class="flex flex-col gap-4 border-b border-stone-200 pb-5 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.35em] text-amber-600">Order history & tracking</p>
+          <h2 class="mt-2 font-serif text-2xl text-stone-900">Track every purchase in one place</h2>
+          <p class="mt-2 text-sm text-stone-500">Search by order number, product name, or date. Filter statuses to see where each delivery is in the journey.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <input id="searchInput" type="search" placeholder="Search order number, product, date" class="w-full rounded-full border border-stone-300 bg-stone-50 px-4 py-2 text-sm text-stone-700 outline-none focus:border-stone-900 lg:w-80" />
+          <button id="statusAll" class="filter-btn rounded-full border border-stone-300 bg-stone-900 px-3 py-2 text-[10px] uppercase tracking-[0.25em] text-white">All</button>
+          <button id="statusActive" class="filter-btn rounded-full border border-stone-300 bg-white px-3 py-2 text-[10px] uppercase tracking-[0.25em] text-stone-700">Active</button>
+          <button id="statusDelivered" class="filter-btn rounded-full border border-stone-300 bg-white px-3 py-2 text-[10px] uppercase tracking-[0.25em] text-stone-700">Delivered</button>
+          <button id="statusCancelled" class="filter-btn rounded-full border border-stone-300 bg-white px-3 py-2 text-[10px] uppercase tracking-[0.25em] text-stone-700">Cancelled</button>
+          <button id="statusReturned" class="filter-btn rounded-full border border-stone-300 bg-white px-3 py-2 text-[10px] uppercase tracking-[0.25em] text-stone-700">Returned</button>
+          <button id="statusRefunded" class="filter-btn rounded-full border border-stone-300 bg-white px-3 py-2 text-[10px] uppercase tracking-[0.25em] text-stone-700">Refunded</button>
+        </div>
+      </div>
+
+      <div id="ordersCount" class="mt-4 text-[11px] uppercase tracking-[0.25em] text-stone-500"></div>
+      <div id="ordersGrid" class="mt-6 grid gap-6 lg:grid-cols-2"></div>
+    </section>
+  </main>
+
+  <div id="cancelOrderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/55 p-4">
+    <div class="w-full max-w-lg rounded-3xl border border-stone-200 bg-white p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.35em] text-amber-600">Cancel order</p>
+          <h3 class="mt-2 font-serif text-xl text-stone-900">Why are you cancelling this order?</h3>
+          <p class="mt-2 text-sm text-stone-500">Choose a reason below. You can also add your own note if none of the options fit.</p>
+        </div>
+        <button id="closeCancelModalBtn" class="rounded-full border border-stone-200 bg-stone-50 p-2 text-stone-500 hover:bg-stone-100" aria-label="Close cancellation dialog">✕</button>
+      </div>
+
+      <div class="mt-5 space-y-3" id="cancelReasonList">
+        <label class="flex cursor-pointer items-start gap-3 rounded-2xl border border-stone-200 p-3 hover:bg-stone-50"><input type="radio" name="cancelReason" value="Ordered by mistake" class="mt-1" /> <span class="text-sm text-stone-700">Ordered by mistake</span></label>
+        <label class="flex cursor-pointer items-start gap-3 rounded-2xl border border-stone-200 p-3 hover:bg-stone-50"><input type="radio" name="cancelReason" value="Found a better option" class="mt-1" /> <span class="text-sm text-stone-700">Found a better option</span></label>
+        <label class="flex cursor-pointer items-start gap-3 rounded-2xl border border-stone-200 p-3 hover:bg-stone-50"><input type="radio" name="cancelReason" value="Delivery taking too long" class="mt-1" /> <span class="text-sm text-stone-700">Delivery taking too long</span></label>
+        <label class="flex cursor-pointer items-start gap-3 rounded-2xl border border-stone-200 p-3 hover:bg-stone-50"><input type="radio" name="cancelReason" value="Changed my mind" class="mt-1" /> <span class="text-sm text-stone-700">Changed my mind</span></label>
+        <label class="flex cursor-pointer items-start gap-3 rounded-2xl border border-stone-200 p-3 hover:bg-stone-50"><input type="radio" name="cancelReason" value="Other" class="mt-1" /> <span class="text-sm text-stone-700">Other</span></label>
+      </div>
+
+      <div id="customCancelReasonWrap" class="mt-4 hidden">
+        <label for="customCancelReason" class="text-[10px] uppercase tracking-[0.35em] text-stone-500">Custom reason</label>
+        <textarea id="customCancelReason" rows="3" class="mt-2 w-full rounded-2xl border border-stone-300 bg-stone-50 p-3 text-sm text-stone-700 outline-none focus:border-stone-900" placeholder="Tell us why you are cancelling this order"></textarea>
+      </div>
+
+      <div class="mt-6 flex flex-col gap-3 border-t border-stone-200 pt-4 sm:flex-row sm:justify-end">
+        <button id="dismissCancelModalBtn" class="rounded-full border border-stone-300 bg-white px-4 py-2 text-[10px] uppercase tracking-[0.35em] text-stone-700 hover:bg-stone-50">Keep Order</button>
+        <button id="confirmCancelBtn" class="rounded-full bg-stone-900 px-4 py-2 text-[10px] uppercase tracking-[0.35em] text-white hover:bg-stone-800">Confirm Cancellation</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/orders.js"></script>
+</body>
+</html>
